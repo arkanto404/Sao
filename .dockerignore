@@ -1,0 +1,14 @@
+node_modules
+dist
+server.js
+server.mjs
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+public/assets/aistudio
+DEPLOY.md
+README.md

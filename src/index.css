@@ -1,0 +1,78 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Manrope", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #141519;
+    color: #e5e7eb;
+    font-family: var(--font-sans);
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #141519;
+    background-image:
+      radial-gradient(circle at 12% 0%, rgba(0, 240, 255, 0.045), transparent 36%),
+      radial-gradient(circle at 88% 12%, rgba(124, 92, 255, 0.045), transparent 38%);
+    overflow-x: hidden;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Subtle neon highlight cards (balanced for legibility on dark gray) */
+@layer components {
+  .neon-cyan {
+    border-color: rgba(0, 240, 255, 0.55) !important;
+    box-shadow: 0 0 18px rgba(0, 240, 255, 0.14), inset 0 0 14px rgba(0, 240, 255, 0.04);
+  }
+
+  .neon-emerald {
+    border-color: rgba(0, 255, 156, 0.5) !important;
+    box-shadow: 0 0 18px rgba(0, 255, 156, 0.13), inset 0 0 14px rgba(0, 255, 156, 0.035);
+  }
+
+  .neon-rose {
+    border-color: rgba(255, 46, 136, 0.52) !important;
+    box-shadow: 0 0 18px rgba(255, 46, 136, 0.13), inset 0 0 14px rgba(255, 46, 136, 0.04);
+  }
+
+  .neon-violet {
+    border-color: rgba(139, 92, 246, 0.55) !important;
+    box-shadow: 0 0 18px rgba(139, 92, 246, 0.14), inset 0 0 14px rgba(139, 92, 246, 0.04);
+  }
+
+  .neon-amber {
+    border-color: rgba(250, 204, 21, 0.45) !important;
+    box-shadow: 0 0 16px rgba(250, 204, 21, 0.12), inset 0 0 12px rgba(250, 204, 21, 0.03);
+  }
+}
+
+/* Subtle institutional scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #141519;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(161, 161, 170, 0.24);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 240, 255, 0.35);
+}
